@@ -1,0 +1,13 @@
+import { defineConfig } from 'vite';
+import cesium from 'vite-plugin-cesium';
+
+export default defineConfig({
+  plugins: [cesium()],
+  build: {
+    target: 'esnext',
+    minify: 'esbuild',
+  },
+  server: {
+    open: true,
+  },
+});

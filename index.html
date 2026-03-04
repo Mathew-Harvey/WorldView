@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorldView — Spatial Intelligence Viewer</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+
+  <!-- HUD Overlay -->
+  <div id="hud-overlay">
+    <div id="hud-top-bar">
+      <span id="hud-utc"></span>
+      <span id="hud-camera-info"></span>
+      <span id="hud-layer-count"></span>
+      <span id="hud-object-count"></span>
+    </div>
+    <div id="hud-bottom-bar">
+      <span id="hud-mode-indicator"></span>
+      <span id="hud-feed-status"></span>
+    </div>
+    <div id="hud-compass"></div>
+    <div id="hud-reticle">
+      <div class="reticle-h"></div>
+      <div class="reticle-v"></div>
+      <div class="reticle-circle"></div>
+      <div class="reticle-ticks">
+        <span class="tick-n">N</span>
+        <span class="tick-e">E</span>
+        <span class="tick-s">S</span>
+        <span class="tick-w">W</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- God Mode Banner -->
+  <div id="god-mode-banner" class="hidden">
+    <span class="pulse-dot"></span> PANOPTIC VIEW ACTIVE
+  </div>
+
+  <!-- Control Panel -->
+  <div id="control-panel">
+    <div id="panel-header">
+      <span class="panel-title">WORLDVIEW</span>
+      <button id="panel-toggle" title="Toggle panel [L]">&#9776;</button>
+    </div>
+    <div id="panel-body">
+      <!-- Search -->
+      <div class="panel-section">
+        <label class="section-label">LOCATION</label>
+        <div id="search-container">
+          <input type="text" id="search-input" placeholder="Search location or lat,lon..." />
+          <button id="search-btn">&#8594;</button>
+        </div>
+      </div>
+
+      <!-- Shader Modes -->
+      <div class="panel-section">
+        <label class="section-label">VISUAL MODE</label>
+        <div id="shader-modes">
+          <button class="shader-btn active" data-mode="standard" title="[1]">STANDARD</button>
+          <button class="shader-btn" data-mode="nightvision" title="[2]">NVG</button>
+          <button class="shader-btn" data-mode="flir" title="[3]">FLIR</button>
+          <button class="shader-btn" data-mode="crt" title="[4]">CRT</button>
+          <button class="shader-btn" data-mode="anime" title="[5]">ANIME</button>
+        </div>
+        <div id="flir-submodes" class="hidden">
+          <button class="flir-btn active" data-submode="whitehot">WHITE HOT</button>
+          <button class="flir-btn" data-submode="blackhot">BLACK HOT</button>
+        </div>
+      </div>
+
+      <!-- Data Layers -->
+      <div class="panel-section">
+        <label class="section-label">DATA LAYERS</label>
+        <div id="layer-toggles">
+          <label class="layer-toggle">
+            <input type="checkbox" id="layer-aircraft" checked />
+            <span class="toggle-icon">&#9992;</span> Aircraft
+            <span class="layer-status" id="status-aircraft"></span>
+          </label>
+          <label class="layer-toggle">
+            <input type="checkbox" id="layer-satellites" checked />
+            <span class="toggle-icon">&#11044;</span> Satellites
+            <span class="layer-status" id="status-satellites"></span>
+          </label>
+          <label class="layer-toggle">
+            <input type="checkbox" id="layer-vehicles" checked />
+            <span class="toggle-icon">&#9632;</span> Vehicles
+            <span class="layer-status" id="status-vehicles"></span>
+          </label>
+          <label class="layer-toggle">
+            <input type="checkbox" id="layer-cctv" checked />
+            <span class="toggle-icon">&#9673;</span> CCTV
+            <span class="layer-status" id="status-cctv"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- God Mode -->
+      <div class="panel-section">
+        <label class="section-label">MASTER CONTROL</label>
+        <button id="god-mode-btn" title="[G]">
+          <span class="god-icon">&#9733;</span> GOD MODE
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div id="info-panel" class="hidden">
+    <div id="info-header">
+      <span id="info-title">OBJECT INFO</span>
+      <button id="info-close">&times;</button>
+    </div>
+    <div id="info-body"></div>
+  </div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">WORLDVIEW</div>
+      <div class="loading-subtext">Initializing spatial intelligence systems...</div>
+      <div class="loading-progress">
+        <div class="loading-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NVG overlay (binocular mask) -->
+  <canvas id="nvg-overlay" class="hidden"></canvas>
+
+  <!-- Post-processing canvas overlay -->
+  <canvas id="postprocess-canvas" class="hidden"></canvas>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
